@@ -8,15 +8,16 @@ x-google-marketplace:
   # The release version. MUST match the release tag on the deployer image.
   # Kept in lockstep with hope-lms/Chart.yaml and the deployer tag by
   # scripts/sync-marketplace-version.mjs.
-  publishedVersion: '0.2.13'
+  publishedVersion: '0.2.14'
   publishedVersionMetadata:
     releaseNote: >-
-      HOPE MTP 0.2.13 remediates CVE-2026-137199 by upgrading cross-spawn
+      HOPE MTP 0.2.14 remediates CVE-2026-137199 by upgrading cross-spawn
       to 7.1.0 in the MTP API, session gateway, bundled HOPE API and avatar
       bridge. The release pipeline verifies every installed copy of this
       dependency in all four runtime images. This security-only release
       backports dependency security fixes from the main branch while retaining
-      the application and deployment features of version 0.2.11.
+      the application and deployment features of version 0.2.11. The bundled
+      HOPE API omits test-only Faker to eliminate GHSA-qxc2-j82w-r537.
     releaseTypes:
       - Security
     recommended: true
