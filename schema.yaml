@@ -8,14 +8,15 @@ x-google-marketplace:
   # The release version. MUST match the release tag on the deployer image.
   # Kept in lockstep with hope-lms/Chart.yaml and the deployer tag by
   # scripts/sync-marketplace-version.mjs.
-  publishedVersion: '0.2.7'
+  publishedVersion: '0.2.13'
   publishedVersionMetadata:
     releaseNote: >-
-      HOPE MTP 0.2.7 rebuilds the bundled HOPE API with undici 6.29.1 to fix
-      CVE-2026-109383, a TLS certificate-validation bypass caused by dropped
-      custom verification callbacks. The pinned HOPE security update also
-      refreshes other newly vulnerable runtime dependencies so the rebuilt
-      Marketplace images clear the current dependency security gate.
+      HOPE MTP 0.2.13 remediates CVE-2026-137199 by upgrading cross-spawn
+      to 7.1.0 in the MTP API, session gateway, bundled HOPE API and avatar
+      bridge. The release pipeline verifies every installed copy of this
+      dependency in all four runtime images. This security-only release
+      backports dependency security fixes from the main branch while retaining
+      the application and deployment features of version 0.2.11.
     releaseTypes:
       - Security
     recommended: true
