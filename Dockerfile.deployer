@@ -233,14 +233,17 @@ COPY hope-lms /tmp/chart
 # predates the hooks this chart relies on (standalone gate, global.* fallbacks,
 # podLabels helper). Either would render a second Application resource — which
 # Marketplace rejects — or lose the consumption-tracking label on HOPE's Pods.
+# Validate and package in one RUN: a validation-only RUN emitted an empty
+# layer whose compressed digest was rejected by Marketplace's image copier
+# (BLOB_UNKNOWN in 0.2.14). Keep the guards without that redundant layer.
 RUN set -eu; \
     test -f /tmp/chart/charts/hope-metahuman-service/Chart.yaml \
       || { echo "vendored HOPE subchart missing — run scripts/vendor-hope-chart.sh" >&2; exit 1; }; \
     grep -q 'hope-metahuman-service.podLabels' /tmp/chart/charts/hope-metahuman-service/templates/_helpers.tpl \
       || { echo "vendored HOPE subchart predates the umbrella hooks — bump HOPE_REF and re-vendor" >&2; exit 1; }; \
     grep -q '^standalone:' /tmp/chart/charts/hope-metahuman-service/values.yaml \
-      || { echo "vendored HOPE subchart has no standalone toggle — bump HOPE_REF and re-vendor" >&2; exit 1; }
-RUN mkdir -p /data/chart \
+      || { echo "vendored HOPE subchart has no standalone toggle — bump HOPE_REF and re-vendor" >&2; exit 1; }; \
+    mkdir -p /data/chart \
     && tar -czf /data/chart/chart.tar.gz -C /tmp chart \
     && rm -rf /tmp/chart
 
