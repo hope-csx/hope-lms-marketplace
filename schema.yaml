@@ -8,16 +8,14 @@ x-google-marketplace:
   # The release version. MUST match the release tag on the deployer image.
   # Kept in lockstep with hope-lms/Chart.yaml and the deployer tag by
   # scripts/sync-marketplace-version.mjs.
-  publishedVersion: '0.2.15'
+  publishedVersion: '0.2.16'
   publishedVersionMetadata:
     releaseNote: >-
-      HOPE MTP 0.2.15 fixes Marketplace image-copy verification by removing
-      an unnecessary empty filesystem layer from the deployer. It retains
-      all 0.2.14 security fixes, including cross-spawn 7.1.0 for
-      CVE-2026-137199 and removal of test-only Faker from the HOPE API.
-      Application images are unchanged from 0.2.14.
+      HOPE MTP 0.2.16 fixes CVE-2026-140097 by updating Vite to 7.3.8 in
+      the MTP API, session gateway, HOPE API and HOPE avatar bridge.
+      It also updates Node.js, application dependencies, OS packages and the
+      Go tools in the deployer.
     releaseTypes:
-      - BugFix
       - Security
     recommended: true
 
